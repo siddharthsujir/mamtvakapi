@@ -284,40 +284,69 @@
             top: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(18, 12, 8, 0.9);
+            background: rgba(18, 12, 8, 0.92);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
-            padding: 1.2rem 8%;
+            padding: 1.05rem 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
         }
 
         .logo {
             font-family: var(--font-heading);
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--accent-gold);
             text-decoration: none;
             letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            align-items: center;
+            gap: 1.5rem;
             list-style: none;
+            flex-wrap: wrap;
         }
 
         .nav-links a {
             color: var(--text-light);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: color 0.3s, border-color 0.3s, background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
             color: var(--accent-gold);
+        }
+
+        .nav-chat-link {
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--accent-gold-light) !important;
+            font-weight: 600 !important;
+        }
+
+        .nav-chat-link:hover {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold) !important;
+        }
+
+        .robot-icon {
+            width: 1.05em;
+            height: 1.05em;
+            flex-shrink: 0;
         }
 
         /* Hero Section */
@@ -359,7 +388,10 @@
         }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
             padding: 0.85rem 2rem;
             background: linear-gradient(135deg, var(--accent-gold), var(--accent-brass));
             color: var(--bg-dark);
@@ -376,19 +408,24 @@
 
         /* Section Commons */
         section {
-            padding: 6rem 8%;
+            padding: 5.5rem 8%;
+            scroll-margin-top: 84px;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 3.5rem;
+            margin-bottom: 3rem;
         }
 
         .section-title h2 {
             font-family: var(--font-heading);
-            font-size: 2.5rem;
+            font-size: 2.4rem;
             color: var(--accent-gold);
             margin-bottom: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
         }
 
         .section-title p {
@@ -546,7 +583,7 @@
 
         .price-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 0.35rem;
         }
 
@@ -597,6 +634,172 @@
             max-width: 650px;
             margin: 0 auto 2rem;
             color: var(--text-muted);
+        }
+
+        /* Chat Support Section */
+        .chat-support-card {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .chat-support-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card-hover);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chat-bot-identity {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .chat-bot-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--accent-gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chat-bot-avatar .robot-icon {
+            width: 22px;
+            height: 22px;
+        }
+
+        .chat-bot-identity h3 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            line-height: 1.25;
+        }
+
+        .chat-bot-identity span {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .chat-status-pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-gold-light);
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .chat-embed-frame {
+            width: 100%;
+            min-height: 540px;
+            height: 68vh;
+            border: 0;
+            display: block;
+            background: var(--bg-dark);
+        }
+
+        .chat-panel {
+            padding: 1.25rem 1.5rem 1.5rem;
+        }
+
+        .chat-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .chat-prompt-btn {
+            background: var(--bg-dark);
+            color: var(--accent-gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 999px;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.8rem;
+            font-family: var(--font-body);
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .chat-prompt-btn:hover {
+            background: rgba(212, 175, 55, 0.16);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .chat-messages {
+            min-height: 260px;
+            max-height: 440px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: var(--bg-card-hover);
+            border-left: 3px solid var(--accent-gold);
+            color: var(--text-light);
+        }
+
+        .chat-msg.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-brass));
+            color: var(--bg-dark);
+            font-weight: 500;
+        }
+
+        .chat-input-form {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .chat-input-form input {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 0.8rem 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+        }
+
+        .chat-input-form input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
         }
 
         /* Storage Guide */
@@ -749,6 +952,15 @@
             background: var(--bg-dark);
         }
 
+        @media (max-width: 960px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .about-grid, .contact-container {
                 grid-template-columns: 1fr;
@@ -765,6 +977,13 @@
             .tier-amount {
                 font-size: 0.78rem;
             }
+            .chat-msg {
+                max-width: 94%;
+            }
+            .chat-input-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
         }
     </style>
 </head>
@@ -780,6 +999,19 @@
             <li><a href="#brew-guide">Brew Guide</a></li>
             <li><a href="#storage">Care Guide</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li>
+                <a href="#chat-support" class="nav-chat-link" aria-label="Chat Support">
+                    <svg class="robot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2v3" />
+                        <path d="M9 5h6" />
+                        <rect x="4" y="8" width="16" height="12" rx="3" />
+                        <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+                        <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+                        <path d="M9 17h6" />
+                    </svg>
+                    <span>Chat Support</span>
+                </a>
+            </li>
         </ul>
     </nav>
 
@@ -835,8 +1067,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹20</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹50</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹115</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹270</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹520</span></div>
@@ -855,8 +1085,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹15</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹46</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹110</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹240</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹460</span></div>
@@ -875,8 +1103,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹15</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹40</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹80</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹200</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹380</span></div>
@@ -895,8 +1121,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹10</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹30</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹70</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹155</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹300</span></div>
@@ -923,8 +1147,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹45</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹140</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹280</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹700</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹1,380</span></div>
@@ -954,8 +1176,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹15</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹35</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹65</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹170</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹320</span></div>
@@ -978,8 +1198,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹50</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹175</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹345</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹870</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹1,730</span></div>
@@ -998,6 +1216,70 @@
                 <h3>Artisanal &amp; Festive Coffee Gifting Sets</h3>
                 <p>Elevate corporate gifting, weddings, and festive occasions with custom velvet-lined keepsake chests, paired with handcrafted traditional brass dabarah sets and personalized touchpoints.</p>
                 <a href="#contact" class="btn">Inquire for Custom Orders</a>
+            </div>
+        </section>
+
+        <!-- Chat Support Section -->
+        <section id="chat-support">
+            <div class="section-title">
+                <h2>
+                    <svg class="robot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2v3" />
+                        <path d="M9 5h6" />
+                        <rect x="4" y="8" width="16" height="12" rx="3" />
+                        <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+                        <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+                        <path d="M9 17h6" />
+                    </svg>
+                    <span>Kaapi Chat Support</span>
+                </h2>
+                <p>Ask our coffee assistant about blends, chicory ratios, brewing, or bulk &amp; gifting orders</p>
+            </div>
+
+            <div class="chat-support-card" data-gradio-url="">
+                <div class="chat-support-header">
+                    <div class="chat-bot-identity">
+                        <div class="chat-bot-avatar" aria-hidden="true">
+                            <svg class="robot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v3" />
+                                <path d="M9 5h6" />
+                                <rect x="4" y="8" width="16" height="12" rx="3" />
+                                <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+                                <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+                                <path d="M9 17h6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Mamtva Kaapi Assistant</h3>
+                            <span>Blend guide, brewing tips &amp; order support</span>
+                        </div>
+                    </div>
+                    <span class="chat-status-pill">Online</span>
+                </div>
+
+                <!-- Optional Gradio iframe container (automatically shown when data-gradio-url is set) -->
+                <iframe id="gradioChatFrame" class="chat-embed-frame" title="Mamtva Kaapi AI Chat Assistant" loading="lazy" style="display: none;"></iframe>
+
+                <!-- Built-in interactive support assistant -->
+                <div id="builtInChatPanel" class="chat-panel">
+                    <div class="chat-prompts" role="group" aria-label="Quick support questions">
+                        <button type="button" class="chat-prompt-btn" data-question="Which blend is best for strong hotel-style kaapi?">90:10 vs 77:23 blend</button>
+                        <button type="button" class="chat-prompt-btn" data-question="How do I brew filter coffee decoction?">How to brew decoction</button>
+                        <button type="button" class="chat-prompt-btn" data-question="Tell me about barrel fermented coffee and prices.">Barrel fermented &amp; prices</button>
+                        <button type="button" class="chat-prompt-btn" data-question="How can I place a bulk or gifting order?">Bulk &amp; gifting orders</button>
+                    </div>
+
+                    <div id="chatMessages" class="chat-messages" aria-live="polite">
+                        <div class="chat-msg bot">
+                            Namaskara! I'm the Mamtva Kaapi assistant. Ask me about our filter blends, chicory ratios, barrel-fermented micro-lots, brewing steps, or festive gifting.
+                        </div>
+                    </div>
+
+                    <form id="chatSupportForm" class="chat-input-form">
+                        <input id="chatInput" type="text" placeholder="Ask about blends, brewing, pricing, or orders..." autocomplete="off" required>
+                        <button type="submit" class="btn">Send</button>
+                    </form>
+                </div>
             </div>
         </section>
 
@@ -1067,14 +1349,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- <form id="contactForm">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email Address" required>
-                    <input type="tel" placeholder="Your Phone Number" required>
-                    <textarea rows="4" placeholder="Your Message or Bulk Order Requirements" required></textarea>
-                    <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Send Message</button>
-                    <div id="formFeedback" class="form-feedback">Thank you for reaching out! We will contact you soon.</div>
-                </form> -->
             </div>
         </section>
     </main>
@@ -1095,6 +1369,74 @@
                 this.reset();
             });
         }
+
+        // Chat Support logic: uses Gradio iframe if data-gradio-url is provided, otherwise uses local assistant
+        (function initChatSupport() {
+            const card = document.querySelector('.chat-support-card');
+            const gradioUrl = card ? (card.getAttribute('data-gradio-url') || '').trim() : '';
+            const iframe = document.getElementById('gradioChatFrame');
+            const panel = document.getElementById('builtInChatPanel');
+
+            if (gradioUrl && iframe && panel) {
+                iframe.src = gradioUrl;
+                iframe.style.display = 'block';
+                panel.style.display = 'none';
+                return;
+            }
+
+            const form = document.getElementById('chatSupportForm');
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const promptButtons = document.querySelectorAll('.chat-prompt-btn');
+
+            if (!form || !input || !messages) return;
+
+            function appendMessage(text, sender) {
+                const bubble = document.createElement('div');
+                bubble.className = `chat-msg ${sender}`;
+                bubble.textContent = text;
+                messages.appendChild(bubble);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            function getSupportReply(query) {
+                const q = query.toLowerCase();
+                if (q.includes('77:23') || q.includes('90:10') || q.includes('chicory') || q.includes('strong') || q.includes('hotel')) {
+                    return 'For thick, strong hotel-style kaapi with rich decoction, try Dakshin Gold (77:23 coffee:chicory, ₹70 for 100g / ₹155 for 250g / ₹300 for 500g). For a smoother, more aromatic cup, Dakshin Heritage (90:10) or Velvet Crest (100% Arabica) are great choices.';
+                }
+                if (q.includes('brew') || q.includes('decoction') || q.includes('filter')) {
+                    return 'Add 3–4 tablespoons of filter coffee powder to the upper chamber of your filter, press lightly with the plunger, pour freshly boiled water over it, and cover for 15–20 minutes. Mix the decoction with hot frothed milk and sugar to taste.';
+                }
+                if (q.includes('barrel') || q.includes('price') || q.includes('cost') || q.includes('blend') || q.includes('instant')) {
+                    return 'Our Barrel Fermented micro-lots (Wine, Whiskey, Rum, Orange, Pineapple, Honey Processed) start at ₹280 (100g), ₹700 (250g), and ₹1,380 (500g). Filter blends range from ₹70–₹115 (100g), and Instant blends from ₹65–₹345 (100g).';
+                }
+                if (q.includes('gift') || q.includes('bulk') || q.includes('order') || q.includes('contact')) {
+                    return 'We offer custom festive, wedding, and corporate gifting sets (including brass dabarah options). Call or WhatsApp +91 84313 84045 or email siddhikshas2024@gmail.com to place an order.';
+                }
+                return 'We roast and pack fresh filter coffee, barrel-fermented micro-lots, and instant kaapi in Bengaluru. You can reach us on +91 84313 84045 or siddhikshas2024@gmail.com for tailored help!';
+            }
+
+            function handleQuestion(text) {
+                const trimmed = text.trim();
+                if (!trimmed) return;
+                appendMessage(trimmed, 'user');
+                input.value = '';
+                setTimeout(() => {
+                    appendMessage(getSupportReply(trimmed), 'bot');
+                }, 220);
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleQuestion(input.value);
+            });
+
+            promptButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    handleQuestion(btn.getAttribute('data-question') || '');
+                });
+            });
+        })();
     </script>
 
 </body>
