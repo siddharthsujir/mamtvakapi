@@ -284,10 +284,11 @@
             top: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(18, 12, 8, 0.92);
+            background: rgba(18, 12, 8, 0.95);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
-            padding: 1.05rem 6%;
+            padding: 1rem 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -302,6 +303,52 @@
             text-decoration: none;
             letter-spacing: 1px;
             white-space: nowrap;
+            z-index: 1002;
+        }
+
+        /* Mobile Hamburger Toggle Button */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 42px;
+            height: 42px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 1002;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .nav-toggle:hover,
+        .nav-toggle:focus-visible {
+            background: rgba(212, 175, 55, 0.18);
+            border-color: var(--accent-gold);
+            outline: none;
+        }
+
+        .nav-toggle .bar {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-toggle.active .bar:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-toggle.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active .bar:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
         }
 
         .nav-links {
@@ -357,13 +404,12 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 0 10%;
+            padding: 6rem 8% 4rem;
             background: linear-gradient(rgba(18, 12, 8, 0.75), rgba(18, 12, 8, 0.9)), url('brand-photo.jpeg') center/cover no-repeat;
         }
 
         .hero-content {
             max-width: 850px;
-            margin-top: 60px;
         }
 
         .tagline-devanagari {
@@ -409,7 +455,7 @@
         /* Section Commons */
         section {
             padding: 5.5rem 8%;
-            scroll-margin-top: 84px;
+            scroll-margin-top: 76px;
         }
 
         .section-title {
@@ -492,7 +538,7 @@
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
 
@@ -661,10 +707,10 @@
             color: var(--text-muted);
         }
 
-        /* Brew Guide & FAQ Section (Long-tail SEO) */
+        /* Brew Guide & FAQ Section */
         .faq-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.75rem;
         }
 
@@ -706,7 +752,7 @@
         /* Contact Section */
         .contact-container {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             gap: 3rem;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -779,44 +825,173 @@
         /* Footer */
         footer {
             text-align: center;
-            padding: 2rem;
+            padding: 2rem 6%;
             border-top: 1px solid var(--border-color);
             color: var(--text-muted);
             font-size: 0.85rem;
             background: var(--bg-dark);
         }
 
+        /* Tablet Breakpoint */
         @media (max-width: 960px) {
+            nav {
+                padding: 0.95rem 5%;
+            }
             .nav-links {
                 gap: 1rem;
             }
             .nav-links a {
                 font-size: 0.85rem;
             }
+            .about-grid {
+                gap: 2.5rem;
+            }
         }
 
+        /* Mobile Breakpoint */
         @media (max-width: 768px) {
-            .about-grid, .contact-container {
-                grid-template-columns: 1fr;
+            nav {
+                padding: 0.85rem 5%;
             }
-            .hero h1 {
-                font-size: 2.35rem;
+
+            .logo {
+                font-size: 1.3rem;
             }
+
+            .nav-toggle {
+                display: flex;
+            }
+
             .nav-links {
-                display: none;
-            }
-            .product-grid {
-                grid-template-columns: 1fr;
-            }
-            .tier-amount {
-                font-size: 0.78rem;
-            }
-            .chat-msg {
-                max-width: 94%;
-            }
-            .chat-input-form {
+                position: fixed;
+                top: 66px;
+                left: 0;
+                right: 0;
+                background: rgba(18, 12, 8, 0.98);
+                border-bottom: 1px solid var(--border-color);
                 flex-direction: column;
                 align-items: stretch;
+                gap: 0;
+                padding: 0.75rem 6% 1.25rem;
+                box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+                pointer-events: none;
+                transition: max-height 0.35s ease, opacity 0.25s ease;
+            }
+
+            .nav-links.open {
+                max-height: 85vh;
+                overflow-y: auto;
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links li {
+                border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+                margin-top: 0.65rem;
+            }
+
+            .nav-links a {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.85rem 0.25rem;
+                font-size: 1rem;
+            }
+
+            .nav-chat-link {
+                justify-content: center !important;
+                padding: 0.75rem 1rem;
+                text-align: center;
+                width: 100%;
+            }
+
+            section {
+                padding: 4rem 5%;
+                scroll-margin-top: 68px;
+            }
+
+            .hero {
+                padding: 5.5rem 5% 3.5rem;
+                min-height: 92vh;
+            }
+
+            .tagline-devanagari {
+                font-size: 1.15rem;
+            }
+
+            .hero h1 {
+                font-size: 2.15rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.85rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-text h3 {
+                font-size: 1.5rem;
+            }
+
+            .category-header {
+                gap: 0.75rem;
+            }
+
+            .category-header h3 {
+                font-size: 1.35rem;
+                white-space: normal;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .product-card img {
+                height: 220px;
+            }
+
+            .tier-amount {
+                font-size: 0.8rem;
+            }
+
+            .gifting-container {
+                padding: 2.75rem 1.5rem;
+            }
+
+            .gifting-container h3 {
+                font-size: 1.65rem;
+            }
+
+            .contact-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-info h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+            .btn {
+                width: 100%;
+                padding: 0.85rem 1.25rem;
             }
         }
     </style>
@@ -826,7 +1001,12 @@
     <!-- Navigation -->
     <nav aria-label="Primary Navigation">
         <a href="#" class="logo">Mamtva Kaapi</a>
-        <ul class="nav-links">
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNavLinks">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="nav-links" id="primaryNavLinks">
             <li><a href="#about">Our Story</a></li>
             <li><a href="#products">Blends</a></li>
             <li><a href="#gifting">Gifting</a></li>
@@ -834,7 +1014,7 @@
             <li><a href="#storage">Care Guide</a></li>
             <li><a href="#contact">Contact</a></li>
             <li>
-                <a href="https://mamtva-kaapi-support.onrender.com/"  target="_blank" class="nav-chat-link" aria-label="Chat Support">
+                <a href="https://mamtva-kaapi-support.onrender.com/" target="_blank" rel="noopener noreferrer" class="nav-chat-link" aria-label="Chat Support">
                     <svg class="robot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 2v3" />
                         <path d="M9 5h6" />
@@ -1053,7 +1233,7 @@
             </div>
         </section>
 
-        <!-- Brew Guide & FAQ Section (Targets Long-Tail Search Intent) -->
+        <!-- Brew Guide & FAQ Section -->
         <section id="brew-guide">
             <div class="section-title">
                 <h2>Kaapi Brewing &amp; Blend Guide</h2>
@@ -1129,6 +1309,36 @@
     </footer>
 
     <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const primaryNavLinks = document.getElementById('primaryNavLinks');
+
+        if (navToggle && primaryNavLinks) {
+            navToggle.addEventListener('click', () => {
+                const isOpen = primaryNavLinks.classList.toggle('open');
+                navToggle.classList.toggle('active', isOpen);
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            // Close mobile menu when a link is clicked
+            primaryNavLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    primaryNavLinks.classList.remove('open');
+                    navToggle.classList.remove('active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (event) => {
+                if (!navToggle.contains(event.target) && !primaryNavLinks.contains(event.target)) {
+                    primaryNavLinks.classList.remove('open');
+                    navToggle.classList.remove('active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
         // Safely handle contact form submission if enabled
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
@@ -1139,7 +1349,6 @@
                 this.reset();
             });
         }
-
     </script>
 
 </body>
