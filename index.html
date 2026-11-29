@@ -284,40 +284,69 @@
             top: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(18, 12, 8, 0.9);
+            background: rgba(18, 12, 8, 0.92);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
-            padding: 1.2rem 8%;
+            padding: 1.05rem 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
         }
 
         .logo {
             font-family: var(--font-heading);
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--accent-gold);
             text-decoration: none;
             letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            align-items: center;
+            gap: 1.5rem;
             list-style: none;
+            flex-wrap: wrap;
         }
 
         .nav-links a {
             color: var(--text-light);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: color 0.3s, border-color 0.3s, background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
             color: var(--accent-gold);
+        }
+
+        .nav-chat-link {
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--accent-gold-light) !important;
+            font-weight: 600 !important;
+        }
+
+        .nav-chat-link:hover {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold) !important;
+        }
+
+        .robot-icon {
+            width: 1.05em;
+            height: 1.05em;
+            flex-shrink: 0;
         }
 
         /* Hero Section */
@@ -359,7 +388,10 @@
         }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
             padding: 0.85rem 2rem;
             background: linear-gradient(135deg, var(--accent-gold), var(--accent-brass));
             color: var(--bg-dark);
@@ -376,19 +408,24 @@
 
         /* Section Commons */
         section {
-            padding: 6rem 8%;
+            padding: 5.5rem 8%;
+            scroll-margin-top: 84px;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 3.5rem;
+            margin-bottom: 3rem;
         }
 
         .section-title h2 {
             font-family: var(--font-heading);
-            font-size: 2.5rem;
+            font-size: 2.4rem;
             color: var(--accent-gold);
             margin-bottom: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
         }
 
         .section-title p {
@@ -546,7 +583,7 @@
 
         .price-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 0.35rem;
         }
 
@@ -749,6 +786,15 @@
             background: var(--bg-dark);
         }
 
+        @media (max-width: 960px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .about-grid, .contact-container {
                 grid-template-columns: 1fr;
@@ -765,6 +811,13 @@
             .tier-amount {
                 font-size: 0.78rem;
             }
+            .chat-msg {
+                max-width: 94%;
+            }
+            .chat-input-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
         }
     </style>
 </head>
@@ -780,6 +833,19 @@
             <li><a href="#brew-guide">Brew Guide</a></li>
             <li><a href="#storage">Care Guide</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li>
+                <a href="https://mamtva-kaapi-support.onrender.com/"  target="_blank" class="nav-chat-link" aria-label="Chat Support">
+                    <svg class="robot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2v3" />
+                        <path d="M9 5h6" />
+                        <rect x="4" y="8" width="16" height="12" rx="3" />
+                        <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+                        <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+                        <path d="M9 17h6" />
+                    </svg>
+                    <span>Chat Support</span>
+                </a>
+            </li>
         </ul>
     </nav>
 
@@ -835,8 +901,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹20</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹50</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹115</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹270</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹520</span></div>
@@ -855,8 +919,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹15</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹46</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹110</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹240</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹460</span></div>
@@ -875,8 +937,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹15</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹40</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹80</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹200</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹380</span></div>
@@ -895,8 +955,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹10</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹30</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹70</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹155</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹300</span></div>
@@ -923,8 +981,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹45</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹140</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹280</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹700</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹1,380</span></div>
@@ -954,8 +1010,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹15</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹35</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹65</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹170</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹320</span></div>
@@ -978,8 +1032,6 @@
                             <div class="price-section">
                                 <span class="price-label">Pack Sizes &amp; Selling Price</span>
                                 <div class="price-grid">
-                                    <!-- <div class="price-tier"><span class="tier-weight">15g</span><span class="tier-amount">₹50</span></div>
-                                    <div class="price-tier"><span class="tier-weight">50g</span><span class="tier-amount">₹175</span></div> -->
                                     <div class="price-tier"><span class="tier-weight">100g</span><span class="tier-amount">₹345</span></div>
                                     <div class="price-tier"><span class="tier-weight">250g</span><span class="tier-amount">₹870</span></div>
                                     <div class="price-tier"><span class="tier-weight">500g</span><span class="tier-amount">₹1,730</span></div>
@@ -1067,14 +1119,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- <form id="contactForm">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email Address" required>
-                    <input type="tel" placeholder="Your Phone Number" required>
-                    <textarea rows="4" placeholder="Your Message or Bulk Order Requirements" required></textarea>
-                    <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Send Message</button>
-                    <div id="formFeedback" class="form-feedback">Thank you for reaching out! We will contact you soon.</div>
-                </form> -->
             </div>
         </section>
     </main>
@@ -1095,6 +1139,7 @@
                 this.reset();
             });
         }
+
     </script>
 
 </body>
