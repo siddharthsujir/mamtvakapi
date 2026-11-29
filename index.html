@@ -1000,7 +1000,7 @@
             <li><a href="#storage">Care Guide</a></li>
             <li><a href="#contact">Contact</a></li>
             <li>
-                <a href="#chat-support" class="nav-chat-link" aria-label="Chat Support">
+                <a href="https://mamtva-kaapi-support.onrender.com/"  target="_blank" class="nav-chat-link" aria-label="Chat Support">
                     <svg class="robot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 2v3" />
                         <path d="M9 5h6" />
@@ -1219,70 +1219,6 @@
             </div>
         </section>
 
-        <!-- Chat Support Section -->
-        <section id="chat-support">
-            <div class="section-title">
-                <h2>
-                    <svg class="robot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 2v3" />
-                        <path d="M9 5h6" />
-                        <rect x="4" y="8" width="16" height="12" rx="3" />
-                        <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
-                        <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
-                        <path d="M9 17h6" />
-                    </svg>
-                    <span>Kaapi Chat Support</span>
-                </h2>
-                <p>Ask our coffee assistant about blends, chicory ratios, brewing, or bulk &amp; gifting orders</p>
-            </div>
-
-            <div class="chat-support-card" data-gradio-url="">
-                <div class="chat-support-header">
-                    <div class="chat-bot-identity">
-                        <div class="chat-bot-avatar" aria-hidden="true">
-                            <svg class="robot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2v3" />
-                                <path d="M9 5h6" />
-                                <rect x="4" y="8" width="16" height="12" rx="3" />
-                                <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
-                                <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
-                                <path d="M9 17h6" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3>Mamtva Kaapi Assistant</h3>
-                            <span>Blend guide, brewing tips &amp; order support</span>
-                        </div>
-                    </div>
-                    <span class="chat-status-pill">Online</span>
-                </div>
-
-                <!-- Optional Gradio iframe container (automatically shown when data-gradio-url is set) -->
-                <iframe id="gradioChatFrame" class="chat-embed-frame" title="Mamtva Kaapi AI Chat Assistant" loading="lazy" style="display: none;"></iframe>
-
-                <!-- Built-in interactive support assistant -->
-                <div id="builtInChatPanel" class="chat-panel">
-                    <div class="chat-prompts" role="group" aria-label="Quick support questions">
-                        <button type="button" class="chat-prompt-btn" data-question="Which blend is best for strong hotel-style kaapi?">90:10 vs 77:23 blend</button>
-                        <button type="button" class="chat-prompt-btn" data-question="How do I brew filter coffee decoction?">How to brew decoction</button>
-                        <button type="button" class="chat-prompt-btn" data-question="Tell me about barrel fermented coffee and prices.">Barrel fermented &amp; prices</button>
-                        <button type="button" class="chat-prompt-btn" data-question="How can I place a bulk or gifting order?">Bulk &amp; gifting orders</button>
-                    </div>
-
-                    <div id="chatMessages" class="chat-messages" aria-live="polite">
-                        <div class="chat-msg bot">
-                            Namaskara! I'm the Mamtva Kaapi assistant. Ask me about our filter blends, chicory ratios, barrel-fermented micro-lots, brewing steps, or festive gifting.
-                        </div>
-                    </div>
-
-                    <form id="chatSupportForm" class="chat-input-form">
-                        <input id="chatInput" type="text" placeholder="Ask about blends, brewing, pricing, or orders..." autocomplete="off" required>
-                        <button type="submit" class="btn">Send</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
         <!-- Brew Guide & FAQ Section (Targets Long-Tail Search Intent) -->
         <section id="brew-guide">
             <div class="section-title">
@@ -1370,73 +1306,6 @@
             });
         }
 
-        // Chat Support logic: uses Gradio iframe if data-gradio-url is provided, otherwise uses local assistant
-        (function initChatSupport() {
-            const card = document.querySelector('.chat-support-card');
-            const gradioUrl = card ? (card.getAttribute('data-gradio-url') || '').trim() : '';
-            const iframe = document.getElementById('gradioChatFrame');
-            const panel = document.getElementById('builtInChatPanel');
-
-            if (gradioUrl && iframe && panel) {
-                iframe.src = gradioUrl;
-                iframe.style.display = 'block';
-                panel.style.display = 'none';
-                return;
-            }
-
-            const form = document.getElementById('chatSupportForm');
-            const input = document.getElementById('chatInput');
-            const messages = document.getElementById('chatMessages');
-            const promptButtons = document.querySelectorAll('.chat-prompt-btn');
-
-            if (!form || !input || !messages) return;
-
-            function appendMessage(text, sender) {
-                const bubble = document.createElement('div');
-                bubble.className = `chat-msg ${sender}`;
-                bubble.textContent = text;
-                messages.appendChild(bubble);
-                messages.scrollTop = messages.scrollHeight;
-            }
-
-            function getSupportReply(query) {
-                const q = query.toLowerCase();
-                if (q.includes('77:23') || q.includes('90:10') || q.includes('chicory') || q.includes('strong') || q.includes('hotel')) {
-                    return 'For thick, strong hotel-style kaapi with rich decoction, try Dakshin Gold (77:23 coffee:chicory, ₹70 for 100g / ₹155 for 250g / ₹300 for 500g). For a smoother, more aromatic cup, Dakshin Heritage (90:10) or Velvet Crest (100% Arabica) are great choices.';
-                }
-                if (q.includes('brew') || q.includes('decoction') || q.includes('filter')) {
-                    return 'Add 3–4 tablespoons of filter coffee powder to the upper chamber of your filter, press lightly with the plunger, pour freshly boiled water over it, and cover for 15–20 minutes. Mix the decoction with hot frothed milk and sugar to taste.';
-                }
-                if (q.includes('barrel') || q.includes('price') || q.includes('cost') || q.includes('blend') || q.includes('instant')) {
-                    return 'Our Barrel Fermented micro-lots (Wine, Whiskey, Rum, Orange, Pineapple, Honey Processed) start at ₹280 (100g), ₹700 (250g), and ₹1,380 (500g). Filter blends range from ₹70–₹115 (100g), and Instant blends from ₹65–₹345 (100g).';
-                }
-                if (q.includes('gift') || q.includes('bulk') || q.includes('order') || q.includes('contact')) {
-                    return 'We offer custom festive, wedding, and corporate gifting sets (including brass dabarah options). Call or WhatsApp +91 84313 84045 or email siddhikshas2024@gmail.com to place an order.';
-                }
-                return 'We roast and pack fresh filter coffee, barrel-fermented micro-lots, and instant kaapi in Bengaluru. You can reach us on +91 84313 84045 or siddhikshas2024@gmail.com for tailored help!';
-            }
-
-            function handleQuestion(text) {
-                const trimmed = text.trim();
-                if (!trimmed) return;
-                appendMessage(trimmed, 'user');
-                input.value = '';
-                setTimeout(() => {
-                    appendMessage(getSupportReply(trimmed), 'bot');
-                }, 220);
-            }
-
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                handleQuestion(input.value);
-            });
-
-            promptButtons.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    handleQuestion(btn.getAttribute('data-question') || '');
-                });
-            });
-        })();
     </script>
 
 </body>
