@@ -6,7 +6,7 @@
 
   // Backend URL. Local pages (file://, localhost, 127.0.0.1, 0.0.0.0) use the local
   // server; the live site uses Render. window.MK_CHAT_API overrides both.
-  var PROD_API = 'https://mamtva-kaapi-support.onrender.com';
+  var PROD_API = 'https://agent-mamtva-kaapi.onrender.com/';
   var host = location.hostname;
   var isLan = /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
   var isLoop = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(host);
