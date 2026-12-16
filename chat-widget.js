@@ -75,7 +75,7 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .mk-launch:hover{box-shadow:0 8px 28px rgba(212,175,55,.4)}\
 .mk-launch svg{width:24px;height:24px;flex:none}\
 .mk-chat.open .mk-launch{display:none}\
-.mk-panel{display:none;flex-direction:column;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 36px));background:var(--bg);border:1px solid var(--bd);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65)}\
+.mk-panel{display:none;padding:0;margin:0;flex-direction:column;width:min(430px,calc(100vw - 24px));height:min(700px,calc(100dvh - 36px));transition:width .2s ease,height .2s ease;background:var(--bg);border:1px solid var(--bd);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65)}\
 .mk-chat.open .mk-panel{display:flex;animation:mk-in .25s ease-out}\
 @keyframes mk-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}\
 .mk-head{display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;background:var(--s1);border-bottom:1px solid var(--bd)}\
@@ -84,9 +84,13 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .mk-title{flex:1;min-width:0}\
 .mk-title strong{display:block;font-family:Cinzel,Georgia,serif;font-size:1.05rem;color:var(--g);letter-spacing:.5px}\
 .mk-title span{font-size:.75rem;color:var(--mu)}\
-.mk-close{width:36px;height:36px;border-radius:6px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;display:grid;place-items:center}\
-.mk-close:hover{border-color:var(--g);color:var(--g)}\
-.mk-close svg{width:16px;height:16px}\
+.mk-close,.mk-expand{width:36px;height:36px;border-radius:6px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;display:grid;place-items:center}\
+.mk-close:hover,.mk-expand:hover{border-color:var(--g);color:var(--g)}\
+.mk-close svg,.mk-expand svg{width:16px;height:16px}\
+.mk-expand .mk-ic-shrink{display:none}.mk-chat.expanded .mk-expand .mk-ic-shrink{display:block}.mk-chat.expanded .mk-expand .mk-ic-expand{display:none}\
+.mk-head{gap:.5rem}.mk-title{margin-right:.25rem}\
+.mk-chat.expanded .mk-panel{width:min(820px,calc(100vw - 36px));height:calc(100dvh - 36px)}\
+.mk-chat.expanded .mk-msg{font-size:.98rem;max-width:92%}\
 .mk-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}\
 .mk-msg{max-width:88%;padding:.65rem .9rem;border-radius:8px;font-size:.9rem;line-height:1.55;overflow-wrap:anywhere}\
 .mk-msg p{margin:0 0 .5rem}.mk-msg p:last-child{margin:0}\
@@ -103,7 +107,7 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .mk-chip{font:500 .8rem/1.3 inherit;font-family:inherit;text-align:left;padding:.45rem .75rem;border-radius:999px;border:1px solid var(--bd);background:var(--s1);color:var(--tx);cursor:pointer}\
 .mk-chip:hover{border-color:var(--g);color:var(--gl)}\
 .mk-form{display:flex;align-items:flex-end;gap:.5rem;padding:.75rem;border-top:1px solid var(--bd);background:var(--s1)}\
-.mk-input{flex:1;resize:none;max-height:110px;min-height:44px;padding:.7rem .85rem;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:16px/1.4 inherit;font-family:inherit}\
+.mk-input{flex:1;width:auto;margin:0;resize:none;max-height:110px;min-height:44px;padding:.7rem .85rem;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:16px/1.4 inherit;font-family:inherit}\
 .mk-input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 2px rgba(212,175,55,.22)}\
 .mk-input::placeholder{color:var(--mu)}\
 .mk-send{width:44px;height:44px;flex:none;border-radius:6px;border:1px solid var(--g);background:linear-gradient(135deg,var(--g),var(--br));color:#120c08;cursor:pointer;display:grid;place-items:center}\
@@ -111,11 +115,13 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .mk-send svg{width:18px;height:18px}\
 .mk-foot{padding:0 1rem .7rem;background:var(--s1);font-size:.7rem;color:var(--mu);text-align:center}\
 .mk-chat button:focus-visible,.mk-chat a:focus-visible{outline:2px solid var(--g);outline-offset:2px}\
-@media (max-width:600px){.mk-chat{right:12px;bottom:calc(12px + var(--mk-kb,0px))}.mk-chat.open{left:0;right:0;bottom:var(--mk-kb,0px)}.mk-panel{width:100%;height:min(calc(var(--mk-vh,100dvh) - 12px),680px);border-radius:16px 16px 0 0;border-bottom:0}.mk-close{width:42px;height:42px}.mk-msg{max-width:92%}.mk-form{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}.mk-launch span{display:none}.mk-launch{padding:0;width:58px;height:58px;justify-content:center}}\
+@media (max-width:600px){.mk-chat{right:12px;bottom:calc(12px + var(--mk-kb,0px))}.mk-chat.open{left:0;right:0;bottom:var(--mk-kb,0px)}.mk-panel{width:100%;height:min(calc(var(--mk-vh,100dvh) - 12px),680px);border-radius:16px 16px 0 0;border-bottom:0}.mk-close,.mk-expand{width:42px;height:42px}.mk-chat.expanded .mk-panel{width:100%;height:calc(var(--mk-vh,100dvh) - 12px)}.mk-msg{max-width:92%}.mk-form{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}.mk-launch span{display:none}.mk-launch{padding:0;width:58px;height:58px;justify-content:center}}\
 @media (prefers-reduced-motion:reduce){.mk-chat *{animation:none!important}}';
 
   var ICON_CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>';
   var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var ICON_EXPAND = '<svg class="mk-ic-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>' +
+    '<svg class="mk-ic-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
   var ICON_SEND = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>';
 
   /* ---------- build ---------- */
@@ -128,21 +134,23 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
     root.className = 'mk-chat';
     root.innerHTML =
       '<button class="mk-launch" type="button" aria-label="Open chat">' + ICON_CUP + '<span>Chat with us</span></button>' +
-      '<section class="mk-panel" role="dialog" aria-label="Mamtva Kaapi chat" aria-modal="false">' +
+      '<div class="mk-panel" role="dialog" aria-label="Mamtva Kaapi chat" aria-modal="false">' +
         '<header class="mk-head"><div class="mk-avatar">' + ICON_CUP + '</div>' +
           '<div class="mk-title"><strong>Mamtva Kaapi</strong><span>AI assistant · Ask about blends &amp; gifting</span></div>' +
+          '<button class="mk-expand" type="button" aria-label="Expand chat" aria-pressed="false" title="Expand">' + ICON_EXPAND + '</button>' +
           '<button class="mk-close" type="button" aria-label="Close chat">' + ICON_X + '</button></header>' +
         '<div class="mk-msgs" role="log" aria-live="polite"></div>' +
         '<div class="mk-chips"></div>' +
         '<form class="mk-form"><textarea class="mk-input" rows="1" maxlength="1000" placeholder="Type your question…" aria-label="Your message"></textarea>' +
           '<button class="mk-send" type="submit" aria-label="Send message">' + ICON_SEND + '</button></form>' +
         '<div class="mk-foot">AI-generated answers can be wrong. To order, email ' + EMAIL + '.</div>' +
-      '</section>';
+      '</div>';
     document.body.appendChild(root);
 
     els.root = root;
     els.launch = root.querySelector('.mk-launch');
     els.close = root.querySelector('.mk-close');
+    els.expand = root.querySelector('.mk-expand');
     els.msgs = root.querySelector('.mk-msgs');
     els.chips = root.querySelector('.mk-chips');
     els.form = root.querySelector('.mk-form');
@@ -166,6 +174,8 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 
     els.launch.addEventListener('click', function () { open(true); });
     els.close.addEventListener('click', close);
+    els.expand.addEventListener('click', function () { setExpanded(!els.root.classList.contains('expanded')); });
+    setExpanded(getFlag('mkChatExpanded'), true);
     els.form.addEventListener('submit', function (e) { e.preventDefault(); send(els.input.value); });
     els.input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(els.input.value); }
@@ -202,6 +212,20 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
     els.msgs.appendChild(d);
     scrollDown();
     return d;
+  }
+
+  function setExpanded(on, silent) {
+    els.root.classList.toggle('expanded', on);
+    els.expand.setAttribute('aria-pressed', String(on));
+    els.expand.setAttribute('aria-label', on ? 'Shrink chat' : 'Expand chat');
+    els.expand.title = on ? 'Shrink' : 'Expand';
+    try { sessionStorage.setItem('mkChatExpanded', on ? '1' : '0'); } catch (e) {}
+  }
+
+  // Show a new reply from its first line, so long answers can be read top-down.
+  function scrollToMsg(el) {
+    var delta = el.getBoundingClientRect().top - els.msgs.getBoundingClientRect().top;
+    els.msgs.scrollTop += delta - 8;
   }
 
   function open(focus) {
@@ -249,14 +273,15 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
         var reply = (data && data.reply) || "Sorry, I didn't get a reply. Please try again.";
         history.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
         pending.innerHTML = md(reply);
+        scrollToMsg(pending);
       })
       .catch(function () {
         pending.innerHTML = md("Sorry, I couldn't reach the assistant just now. Please try again, email us on **" + EMAIL + '**.');
+        scrollDown();
       })
       .then(function () {
         clearTimeout(slow); clearTimeout(kill);
         busy = false; els.send.disabled = false;
-        scrollDown();
         if (els.root.classList.contains('open') && window.matchMedia('(min-width:481px)').matches) els.input.focus();
       });
   }
