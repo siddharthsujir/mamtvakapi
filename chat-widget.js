@@ -136,7 +136,7 @@ font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
         '<div class="mk-chips"></div>' +
         '<form class="mk-form"><textarea class="mk-input" rows="1" maxlength="1000" placeholder="Type your question…" aria-label="Your message"></textarea>' +
           '<button class="mk-send" type="submit" aria-label="Send message">' + ICON_SEND + '</button></form>' +
-        '<div class="mk-foot">AI-generated answers can be wrong. To order, call ' + PHONE + '.</div>' +
+        '<div class="mk-foot">AI-generated answers can be wrong. To order, email ' + EMAIL + '.</div>' +
       '</section>';
     document.body.appendChild(root);
 
